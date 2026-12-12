@@ -3,3 +3,5 @@
 .antislop-pixel/
 .hermes.yaml
 local-data/
+node_modules/
+.pages-dist/
