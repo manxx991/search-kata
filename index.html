@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f8f5">
+  <meta name="description" content="Temukan kandidat kata bahasa Indonesia mulai dari satu huruf awal.">
+  <title>Pencarian Kata Bahasa Indonesia</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="kata-app" data-standalone>
+    <a class="skip-link" href="#pencarian">Langsung ke pencarian</a>
+    <header class="site-header">
+      <a class="wordmark" href="#pencarian" aria-label="Pencarian Kata, kembali ke pencarian">Pencarian Kata</a>
+      <nav aria-label="Navigasi halaman">
+        <a href="#tentang-data">Tentang data</a>
+        <button class="nav-reset" type="button" data-action="nav-reset" aria-label="Reset semua tanda kata terpakai" hidden>Reset tanda</button>
+        <button class="theme-button" type="button" data-action="theme" aria-label="Gunakan tema gelap">
+          <span class="theme-swatch" aria-hidden="true"></span><span data-ref="theme-label">Tema gelap</span>
+        </button>
+      </nav>
+    </header>
+    <main id="pencarian">
+      <section class="search-section" aria-labelledby="page-title">
+        <h1 id="page-title">Mulai dari huruf awal.</h1>
+        <p class="intro">Masukkan satu huruf untuk melihat kata yang cocok.<br class="desktop-break"> Tambahkan huruf lain untuk mempersempit pencarian.</p>
+        <form role="search" novalidate>
+          <label for="awalan">Huruf awal kata</label>
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 4.5 4.5"></path></svg>
+            <input id="awalan" type="search" name="q" placeholder="Contoh: ba" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="input-help input-error">
+            <button type="button" class="quiet-button" data-action="clear" hidden>Hapus</button>
+          </div>
+          <p id="input-help" class="field-help">Pencarian dimulai setelah satu huruf.</p>
+          <p id="input-error" class="field-error" hidden></p>
+        </form>
+        <section class="results-section" aria-labelledby="results-title" data-ref="results">
+          <div class="results-heading">
+            <h2 id="results-title" data-ref="title">Hasil pencarian</h2>
+            <span class="result-count" data-ref="count"></span>
+          </div>
+          <div class="results-tools" data-ref="tools" hidden>
+            <p class="used-count" data-ref="used-count"></p>
+            <label class="hide-used" for="hide-used"><input type="checkbox" id="hide-used" data-ref="hide-used" checked> Sembunyikan kata terpakai</label>
+            <button type="button" class="reset-marks" data-action="reset-marks">Reset semua tanda</button>
+          </div>
+          <div class="results-content" data-ref="content">
+            <div class="state" data-ref="state"><p data-ref="state-title">Ketik satu huruf untuk melihat kata yang cocok.</p><p class="state-detail" data-ref="state-detail"></p><div class="state-actions" data-ref="state-actions" hidden><button type="button" data-action="state-show-used">Tampilkan kata terpakai</button><button type="button" data-action="state-reset">Reset semua tanda</button></div></div>
+            <div class="loading-lines" data-ref="skeleton" aria-hidden="true" hidden><span></span><span></span><span></span></div>
+            <ul class="word-list" data-ref="list" aria-label="Kata yang cocok" hidden></ul>
+            <button class="retry-button" type="button" data-action="retry" hidden>Coba lagi</button>
+          </div>
+          <div class="more-results" data-ref="more-group" hidden>
+            <p data-ref="shown"></p>
+            <button type="button" class="more-button" data-action="more">Tampilkan 20 kata lagi</button>
+          </div>
+          <p class="demo-note" data-ref="demo-note" hidden>Kata contoh untuk pratinjau. Dataset utama belum dipasang.</p>
+          <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-ref="announcement"></p>
+        </section>
+      </section>
+      <section class="data-section" id="tentang-data" aria-labelledby="data-title">
+        <h2 id="data-title">Tentang daftar kata</h2>
+        <p data-ref="data-description">Gabungan terkurasi dari sumber kamus terbuka. Setiap kata disimpan satu kali; sumber yang menyetujuinya dicatat di provenance.</p>
+        <dl class="data-meta"><div><dt>Jenis data</dt><dd data-ref="data-kind">Dataset terkurasi</dd></div><div><dt>Versi</dt><dd data-ref="data-version">dataset-5</dd></div></dl>
+        <p class="data-caution">Daftar kata yang diterima setiap permainan dapat berbeda.</p>
+        <p class="data-caution">Sumber: <a href="https://kaikki.org/idwiktionary/">Kaikki/Wiktionary Bahasa Indonesia</a> (CC BY-SA dan GFDL), <a href="https://shiberu.app/indonesian-frequency-list">Shiberu</a> (CC BY-SA 4.0), <a href="https://wn-msa.sourceforge.net/">Wordnet Bahasa</a> melalui <a href="https://github.com/goodmami/wn">OMW</a> (MIT), <a href="https://github.com/rspeer/wordfreq">wordfreq</a> (CC BY-SA 4.0), <a href="https://github.com/hermitdave/FrequencyWords">OpenSubtitles/FrequencyWords</a> (CC BY-SA 4.0), <a href="https://wortschatz.uni-leipzig.de/en/download/Indonesian">Leipzig Corpora Collection</a> (CC BY 4.0). Detail di <a href="data/ATTRIBUTION.md">data/ATTRIBUTION.md</a>.</p>
+      </section>
+      <noscript><p class="noscript-message">Aktifkan JavaScript untuk menggunakan pencarian.</p></noscript>
+    </main>
+    <footer class="site-footer"><p>Pencarian kata berdasarkan huruf awal</p><a href="#pencarian">Kembali ke pencarian</a></footer>
+  </div>
+</body>
+</html>

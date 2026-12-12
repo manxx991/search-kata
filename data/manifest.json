@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 3,
+  "datasetVersion": "dataset-5",
+  "built": "2026-12-12",
+  "outputLicense": "CC BY-SA 4.0",
+  "outputLicenseNote": "Combined data keeps the ShareAlike terms of the CC BY-SA sources. Wordnet Bahasa (MIT) entries are compatible with this combined release. The Sastrawi base-word data (upstream Kateglo, CC BY-NC-SA) is excluded; see rejected.",
+  "curation": [
+    "Support is counted per source family; mirrors of one base count once. The Leipzig news and Wikipedia corpora are one family.",
+    "Entry accepted from one source or more; the same word from several sources is stored once (map keyed by NFC-lowercase word). Display spelling is lowercase.",
+    "Kaikki entries with POS character, symbol, unknown, prefix, suffix, infix, circumfix, morpheme or root are held.",
+    "Kaikki proper names (POS name) and multiword entries (phrase, prep_phrase, proverb) are held and counted separately.",
+    "Kaikki senses tagged error or error-lua-exec are held; form-of, archaic, obsolete, rare, dated, dialectal and slang are accepted and labeled in provenance registers.",
+    "Abbreviations from Kaikki are kept and labeled category \"abbreviation\" in provenance.",
+    "Single Latin words and hyphenated compounds are kept; multiword phrases are held.",
+    "Hyphenated forms must be a sequence of word parts: the first part a word (2+ letters), later parts a word or a clitic (nya, ku, mu, kah, lah, pun). Foreign phrases (tête-à-tête) and clitic-joined tokens (acara-nya) are held.",
+    "Forms without any vowel (xl, bbm) or made of one repeated letter (xx) are held as abbreviations, unless Kaikki records them as an abbreviation entry.",
+    "A form written only with a capital initial in every source is held as a likely proper name.",
+    "OpenSubtitles tokens need a count of at least 2, and a top-60k English word needs Indonesian evidence from another source.",
+    "Leipzig tokens need a count of at least 2, with the same English-word guard.",
+    "No affix forms are generated; every entry is recorded in a source."
+  ],
+  "stats": {
+    "kaikkiEntries": 93458,
+    "kaikkiHeldPos": 410,
+    "kaikkiHeldName": 2256,
+    "kaikkiHeldPhrase": 249,
+    "kaikkiHeldError": 25,
+    "kaikkiFormOf": 18634,
+    "kaikkiRegister": 5604,
+    "kaikkiAbbrev": 1270,
+    "shiberuRows": 80000,
+    "wordnetLemmas": 41478,
+    "wordfreqRows": 31188,
+    "opensubsRows": 357441,
+    "opensubsKept": 151433,
+    "opensubsHeldEnglish": 26613,
+    "sastrawiRows": 0,
+    "leipzigRows": 1104805,
+    "leipzigKept": 330578,
+    "leipzigHeldEnglish": 57593,
+    "heldFormat": 327033,
+    "heldPhrase": 16442,
+    "heldShort": 76,
+    "heldAbbrev": 10909,
+    "heldCapitalOnly": 82991,
+    "heldSubtitleOnly": 74371,
+    "heldEnglishOnly": 11487,
+    "hyphenForms": 12550,
+    "registerLabeled": 4695,
+    "abbreviationLabeled": 739,
+    "uniqueKeys": 321039,
+    "accepted": 152190
+  },
+  "sources": [
+    {
+      "id": "kaikki",
+      "family": "Wiktionary (Bahasa Indonesia) via kaikki.org",
+      "url": "https://kaikki.org/idwiktionary/Bahasa%20Indonesia/kaikki.org-dictionary-BahasaIndonesia.jsonl",
+      "page": "https://kaikki.org/idwiktionary/",
+      "version": "snapshot 2026-12-11 (two extractions merged)",
+      "license": "CC BY-SA and GFDL (same as Wiktionary)",
+      "file": "kaikki-id.jsonl",
+      "files": [
+        {
+          "file": "kaikki-id.jsonl",
+          "sha256": "cdd309254c3baa08ed6b8002a95dd1282a72032c287b099db1ee74e454983133"
+        }
+      ]
+    },
+    {
+      "id": "shiberu",
+      "family": "Shiberu Indonesian frequency list 2026",
+      "url": "https://shiberu.app/data/frequency/id-frequency-2026.tsv",
+      "page": "https://shiberu.app/indonesian-frequency-list",
+      "version": "2026",
+      "license": "CC BY-SA 4.0",
+      "file": "id-frequency-2026.tsv",
+      "files": [
+        {
+          "file": "id-frequency-2026.tsv",
+          "sha256": "c21c7f8c5b841c7af37478a53dc766c4ba1ceaa79fbc9fcf7459b2006c8d91b2"
+        }
+      ]
+    },
+    {
+      "id": "wordnet",
+      "family": "Wordnet Bahasa (Indonesian) via Open Multilingual Wordnet",
+      "url": "https://github.com/omwn/omw-data/releases/download/v2.0/omw-id-2.0.tar.xz",
+      "page": "https://wn-msa.sourceforge.net/",
+      "version": "2.0",
+      "license": "MIT",
+      "file": "omw-id.xml",
+      "files": [
+        {
+          "file": "omw-id.xml",
+          "sha256": "28f244a14a4c9ea7db8fba07de8fb4a6cc0dccaec4986ec09f1c52858993b91e"
+        }
+      ]
+    },
+    {
+      "id": "wordfreq",
+      "family": "wordfreq Indonesian frequency list",
+      "url": "https://pypi.org/project/wordfreq/",
+      "page": "https://github.com/rspeer/wordfreq",
+      "version": "wordfreq 3.x, iter_wordlist('id') whole published list",
+      "license": "CC BY-SA 4.0",
+      "file": "wordfreq-id.txt",
+      "files": [
+        {
+          "file": "wordfreq-id.txt",
+          "sha256": "26e7d9dc5008d41675695bafcbd2cc60827286668ba07315278825832ae52337"
+        }
+      ]
+    },
+    {
+      "id": "opensubs",
+      "family": "OpenSubtitles 2018 Indonesian frequency list via FrequencyWords",
+      "url": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/id/id_full.txt",
+      "page": "https://github.com/hermitdave/FrequencyWords",
+      "version": "2018 content, tokens with count >= 2",
+      "license": "CC BY-SA 4.0 (content); MIT for the generator code",
+      "attribution": "Subtitles from OpenSubtitles (https://www.opensubtitles.org/); list by FrequencyWords (hermitdave).",
+      "file": "id-full.txt",
+      "files": [
+        {
+          "file": "id-full.txt",
+          "sha256": "bd17bf66be3be86d4f07c5466582e6c99f43b91d365e771b98a3bad19f405e81"
+        }
+      ]
+    },
+    {
+      "id": "leipzig",
+      "family": "Leipzig Corpora Collection, Indonesian (news 2022 300K, news 2023 100K and 300K, Wikipedia 2021 1M)",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/ind_news_2022_300K.tar.gz",
+      "page": "https://wortschatz.uni-leipzig.de/en/download/Indonesian",
+      "version": "ind_news_2022_300K, ind_news_2023_100K, ind_news_2023_300K, ind_wikipedia_2021_1M (build 2024-12-05)",
+      "license": "CC BY 4.0",
+      "attribution": "Leipzig Corpora Collection, Universität Leipzig (https://wortschatz.uni-leipzig.de/), CC BY 4.0.",
+      "file": "leipzig-ind_news_2022_300K-words.txt +3 more",
+      "files": [
+        {
+          "file": "leipzig-ind_news_2022_300K-words.txt",
+          "sha256": "d141186a855eb5845913678bca8e130a0a9403cfcbb36b401fded555cb72453e"
+        },
+        {
+          "file": "leipzig-ind_news_2023_100K-words.txt",
+          "sha256": "767c68f89d613c04e51469c0cbdcb3043bc5b31cc304bb7b19c6c6b124e09c01"
+        },
+        {
+          "file": "leipzig-ind_news_2023_300K-words.txt",
+          "sha256": "09ca9e21912d38761f13593e22bc7586568fe06da8c8bb4feeef32b8833d9911"
+        },
+        {
+          "file": "leipzig-ind_wikipedia_2021_1M-words.txt",
+          "sha256": "0828dae4b1f39aa5fb8a786df3714f0678ce80718e6ff9502805e0f3dfb8bacd"
+        }
+      ]
+    }
+  ],
+  "rejected": [
+    {
+      "id": "hunspell-id",
+      "family": "LibreOffice/Hunspell Indonesian dictionary (id_ID.dic)",
+      "url": "https://github.com/LibreOffice/dictionaries/tree/master/id",
+      "version": "dictionary version 2, 2022",
+      "license": "LGPL-3.0-only",
+      "reason": "The dictionary data is LGPL-3.0-only: LICENSE-dict and the SPDX header in id_ID.aff say so, and README-dict.adoc repeats it for the whole package. The dataset ships as CC BY-SA 4.0, and a word list built from this dictionary would be a covered work under the LGPL, which this release does not adopt. Its lemma list was also checked against KBBI edition 3, which this project deliberately does not copy from."
+    },
+    {
+      "id": "kateglo",
+      "family": "Kateglo Indonesian dictionary/thesaurus content",
+      "url": "https://github.com/ivanlanin/kateglo",
+      "version": "repository content",
+      "license": "CC BY-NC-SA 3.0",
+      "reason": "The content license is CC BY-NC-SA 3.0 (the repository README says so, and the Pusba material inside is used under a separate permission that does not grant redistribution). The non-commercial term does not fit the open distribution this dataset plans."
+    },
+    {
+      "id": "sastrawi-upstream",
+      "family": "Sastrawi base-word list (excluded from the dataset)",
+      "url": "https://github.com/sastrawi/sastrawi",
+      "version": "master snapshot 2026-12-12",
+      "license": "MIT (repository code); CC BY-NC-SA 3.0 (base-word data, upstream Kateglo)",
+      "reason": "The repository is MIT, but its README states the base-word list came from kateglo.com under CC BY-NC-SA 3.0 (checked 2026-12-12). The non-commercial term does not fit the planned open CC BY-SA release, so the data is excluded from dataset-5: no entry has sastrawi as a source, and words it shared with other sources stay only through those sources. A specific permission from the rights holders would be needed to include it."
+    },
+    {
+      "id": "tatoeba-ind",
+      "family": "Tatoeba Indonesian sentences export",
+      "url": "https://downloads.tatoeba.org/exports/per_language/ind/ind_sentences.tsv.bz2",
+      "version": "2026-12 snapshot",
+      "license": "CC BY 2.0 FR",
+      "reason": "Evaluated as a word source: the export is sentences, not a word list, and its tokens are mostly names or duplicates of words already covered (only 44 fresh tokens at count >= 2, mostly contributor names). The attribution term would also have to travel with every derived word. Not used."
+    },
+    {
+      "id": "wikidata-lexemes",
+      "family": "Wikidata Lexemes, Indonesian (Q9240)",
+      "url": "https://query.wikidata.org/",
+      "version": "20.886 lexemes, queried 2026-12-12",
+      "license": "CC0 1.0 (lexical data); lemmas may be copyrighted source text",
+      "reason": "The lexical data is CC0 and was queried: only 214 fresh Latin lemmas, and the forms are mostly the same ka/ku/di/ter paradigms already in the dataset, with enclitic chains (dipertanggungjawabkannyalah) that are mechanically generated, not recorded words. Too little unique coverage for the noise, and many lemmas are names. Not used."
+    },
+    {
+      "id": "geovedi-wordlist",
+      "family": "geovedi/indonesian-wordlist",
+      "url": "https://github.com/geovedi/indonesian-wordlist",
+      "version": "repository list",
+      "license": "public domain (declared)",
+      "reason": "Mostly a password list (random strings, names, fragments) with no language check; already rejected in dataset-4 and the reason still holds."
+    },
+    {
+      "id": "kamus-alay",
+      "family": "Colloquial Indonesian Lexicon (kamus-alay)",
+      "url": "https://github.com/nasalsabila/kamus-alay",
+      "version": "2018 IALP lexicon",
+      "license": "MIT (repository)",
+      "reason": "The lexicon maps slang spellings to a formal form; the slang side is informal spelling noise (yg, bgt), and the formal side is reused from KBBI. Not a source of new words."
+    }
+  ]
+}
