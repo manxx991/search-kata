@@ -1,0 +1,64 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Contek Sambung Kata - referensi lokal tidak resmi",
+    "version": "observed-2026-12-12",
+    "description": "Kontrak dari dokumentasi publik dan observasi terbatas. Tidak diterbitkan oleh penyedia."
+  },
+  "externalDocs": {"url":"https://www.contek-sambungkata.web.id/kamus/docsapi/"},
+  "servers": [
+    {"url":"https://contek-sambung-kata.vercel.app","description":"Endpoint pada dokumentasi penyedia"},
+    {"url":"https://www.contek-sambungkata.web.id","description":"Alias domain utama yang diperiksa"}
+  ],
+  "security": [],
+  "paths": {
+    "/api/kamus": {
+      "get": {
+        "operationId":"cekKata",
+        "summary":"Periksa keberadaan satu kata",
+        "parameters":[{
+          "name":"text","in":"query","required":true,
+          "description":"Huruf a-z menurut dokumentasi; kapitalisasi diabaikan. Observasi menunjukkan angka dihapus oleh server.",
+          "schema":{"type":"string"},"example":"mantan"
+        }],
+        "responses": {
+          "200": {
+            "description":"Pemeriksaan selesai, termasuk hasil TIDAK",
+            "headers":{"Access-Control-Allow-Origin":{"schema":{"type":"string"},"example":"*"}},
+            "content":{"application/json":{
+              "schema":{"$ref":"#/components/schemas/Result"},
+              "examples":{
+                "present":{"value":{"kata":"mantan","hasil":"ADA","creator":"By MizuuDev Tim NepuhSoft"}},
+                "absent":{"value":{"kata":"zxqvplmnotaword","hasil":"TIDAK","creator":"By MizuuDev Tim NepuhSoft"}}
+              }
+            }}
+          },
+          "400": {
+            "description":"Diamati ketika parameter text tidak dikirim",
+            "content":{"application/json":{"schema":{"$ref":"#/components/schemas/MissingParameter"}}}
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Result": {
+        "type":"object","required":["kata","hasil","creator"],
+        "properties":{
+          "kata":{"type":"string"},
+          "hasil":{"type":"string","enum":["ADA","TIDAK"]},
+          "creator":{"type":"string","description":"Pertahankan atribusi penyedia"}
+        }
+      },
+      "MissingParameter": {
+        "type":"object","required":["error","contoh","creator"],
+        "properties":{"error":{"type":"string"},"contoh":{"type":"string"},"creator":{"type":"string"}}
+      }
+    }
+  },
+  "x-observation-file":"verification.json",
+  "x-observed-database-path-pattern":"kamus/database/{a-z}.json",
+  "x-database-download-status":"Described by provider; not downloaded or merged",
+  "x-provider-attribution":"By MizuuDev Tim NepuhSoft"
+}

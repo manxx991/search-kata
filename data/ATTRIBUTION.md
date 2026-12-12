@@ -25,6 +25,10 @@ Daftar frekuensi bahasa Inggris (wordfreq `en`, 60.000 teratas) dipakai hanya se
 - geovedi/indonesian-wordlist (public domain): sebagian besar daftar sandi tanpa pemeriksaan bahasa; sudah ditolak di dataset-4.
 - Kamus Alay / Colloquial Indonesian Lexicon (MIT): sisi alay adalah variasi ejaan informal (yg, bgt), sisi formalnya bersumber dari KBBI. Bukan sumber kata baru.
 
+## Sumber diperiksa, belum digabungkan
+
+- Contek Sambung Kata (https://www.contek-sambungkata.web.id/, https://contek-sambung-kata.vercel.app, oleh MizuuDev/Tim NepuhSoft), diperiksa 2026-12-12. Basis data kata tersedia publik per huruf di kamus/database/{a-z}.json (108.344 baris unik). Penyedia menyebut sumber KBBI dan meminta atribusi creator dipertahankan, tetapi tidak ada lisensi atau izin redistribusi yang ditemukan. Penggabungan ditahan sampai pemilik produk mencatat izin spesifik. Pipeline: scripts/contek-dataset.mjs. Bukti: integrations/contek-sambungkata/bulk-verification.json.
+
 ## Kurasi
 
 Aturan lengkap ada di `data/manifest.json` (bagian curation) dan alasan per kata di `data/provenance.json`.

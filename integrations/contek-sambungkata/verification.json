@@ -1,0 +1,29 @@
+{
+  "checkedOn": "2026-12-12",
+  "timezone": "Asia/Jakarta",
+  "method": "Small set of unauthenticated public HTTP GET requests; no bulk dictionary collection",
+  "sources": {
+    "website": "https://www.contek-sambungkata.web.id/",
+    "documentation": "https://www.contek-sambungkata.web.id/kamus/docsapi/",
+    "documentedEndpoint": "https://contek-sambung-kata.vercel.app/api/kamus"
+  },
+  "cases": [
+    {"url":"https://contek-sambung-kata.vercel.app/api/kamus?text=mantan","status":200,"contentType":"application/json; charset=utf-8","accessControlAllowOrigin":"*","sample":"samples/present.json"},
+    {"url":"https://contek-sambung-kata.vercel.app/api/kamus?text=zxqvplmnotaword","status":200,"contentType":"application/json; charset=utf-8","accessControlAllowOrigin":"*","sample":"samples/absent.json"},
+    {"url":"https://www.contek-sambungkata.web.id/api/kamus?text=mantan","status":200,"contentType":"application/json; charset=utf-8","accessControlAllowOrigin":"*","sample":"samples/present.json"},
+    {"url":"https://contek-sambung-kata.vercel.app/api/kamus?text=MANTAN","status":200,"contentType":"application/json; charset=utf-8","accessControlAllowOrigin":"*","sample":"samples/uppercase.json"},
+    {"url":"https://contek-sambung-kata.vercel.app/api/kamus","status":400,"sample":"samples/missing-text.json"},
+    {"url":"https://contek-sambung-kata.vercel.app/api/kamus?text=mantan123","status":200,"contentType":"application/json; charset=utf-8","accessControlAllowOrigin":"*","sample":"samples/input-sanitized.json"}
+  ],
+  "clientChecks": {
+    "livePresent": "PASS",
+    "liveAbsent": "PASS",
+    "creatorPreserved": "PASS",
+    "rejectEmptyAndNonAlphabeticLocally": "PASS",
+    "httpErrorUsingInjectedResponse": "PASS",
+    "invalidJsonUsingInjectedResponse": "PASS",
+    "localJsonParsing": "PASS"
+  },
+  "scope": "Observed API contract, not an audit of dictionary accuracy or rights to redistribute its database",
+  "unverified": ["Bulk dataset redistribution license", "All error cases", "Length limits", "Browser preflight", "Availability and rate limits under load"]
+}

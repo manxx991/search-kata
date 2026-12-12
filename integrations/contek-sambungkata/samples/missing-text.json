@@ -1,0 +1,5 @@
+{
+  "error": "Parameter \"text\" wajib diisi.",
+  "contoh": "/api/kamus?text=mantan",
+  "creator": "By MizuuDev Tim NepuhSoft"
+}

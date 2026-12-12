@@ -1,0 +1,61 @@
+{
+  "checkedOn": "2026-12-12",
+  "provider": "Contek Sambung Kata (MizuuDev, Tim NepuhSoft)",
+  "website": "https://www.contek-sambungkata.web.id/",
+  "documentation": "https://www.contek-sambungkata.web.id/kamus/docsapi/",
+  "documentedEndpoints": {
+    "lookup": "https://contek-sambung-kata.vercel.app/api/kamus?text={kata}",
+    "bulk": "https://contek-sambung-kata.vercel.app/kamus/database/{a-z}.json"
+  },
+  "bulkCheck": {
+    "method": "26 unauthenticated public HTTP GET requests, one per letter, saved as snapshots",
+    "status": "200 for all 26 files",
+    "contentType": "application/json; charset=utf-8",
+    "accessControlAllowOrigin": "*",
+    "lastModified": "2026-12-07 (file a.json)",
+    "totalRows": 108344,
+    "uniqueRows": 108344,
+    "format": "documentation shows {\"huruf\": \"a\", \"kata\": [...]}; the served files are a plain JSON array of strings",
+    "snapshotFolder": "not committed; checksums in the dataset report and in scripts/contek-dataset.mjs output"
+  },
+  "providerStatements": [
+    "Website: '108.000+ kata', 'Database terlengkap dari KBBI'.",
+    "API docs: 'Berbasis KBBI', 'GRATIS · TANPA AUTH', no API key.",
+    "API docs: 'Watermark \"creator\" pada response harap tidak dihapus sebagai bentuk atribusi.'"
+  ],
+  "creatorField": "By MizuuDev Tim NepuhSoft",
+  "licenseEvidence": {
+    "found": "No license, terms, or redistribution permission for the word database on the website or the API docs page (checked 2026-12-12).",
+    "attribution": "The creator watermark must be kept according to the provider.",
+    "conclusion": "Attribution is required but does not grant redistribution. The KBBI is a copyrighted work, and the provider's claim to draw from it does not make the database freely redistributable. Merge is blocked until the owner records a specific permission or license."
+  },
+  "apiSpotChecks": [
+    {
+      "word": "mantan",
+      "hasil": "ADA"
+    },
+    {
+      "word": "makannan",
+      "hasil": "TIDAK"
+    },
+    {
+      "word": "zxqvplmnotaword",
+      "hasil": "TIDAK"
+    }
+  ],
+  "apiVsBulk": "Bulk files and lookup agree on the checked words (mantan ADA and present in m.json; makannan TIDAK and absent). A TIDAK answer never removes a local word automatically; differences are recorded for review.",
+  "unverified": [
+    "Redistribution license for the bulk database",
+    "KBBI edition behind the database",
+    "Rate limits under load"
+  ],
+  "annotationIfMerged": {
+    "note": "Only an annotation, not a merge: the gate is closed.",
+    "unique": 108344,
+    "freshVsDataset": 43698,
+    "latinWordShaped": 43382,
+    "heldByEnglishGuard": 2567,
+    "remaining": 40815,
+    "caution": "Most of the remainder are derivational variants, names and abbreviations; the provider has no dictionary POS or register labels, so they would need the source-trusted single-source rule."
+  }
+}
